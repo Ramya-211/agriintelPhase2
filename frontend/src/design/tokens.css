@@ -1,0 +1,57 @@
+/* AgriIntel design tokens: the single source of truth for colour, type, space, shape. */
+:root {
+  /* Surfaces */
+  --bg: #f4f9f6;
+  --surface: #ffffff;
+  --surface-2: #eef5f0;
+  --border: #e1ebe4;
+  --border-strong: #c9d9ce;
+
+  /* Ink */
+  --ink: #12261b;
+  --ink-2: #44574b;
+  --ink-3: #66776c;      /* min 4.5:1 on --bg */
+  --ink-inverse: #ffffff;
+
+  /* Brand (used sparingly: actions, active states, data emphasis) */
+  --primary: #0c6b3d;
+  --primary-hover: #0a5632;
+  --primary-soft: #e2f3e8;
+  --wheat: #e0a526;
+  --wheat-soft: #fdf3d6;
+  --sky: #3b7ea1;
+  --sky-soft: #e3eff5;
+
+  /* Severity ramp (always paired with an icon/label, never colour alone) */
+  --critical: #b8432d;   --critical-soft: #f9e5df;
+  --high: #c76a1f;       --high-soft: #fbe9d7;
+  --medium: #9a7216;     --medium-soft: #fbf1da;
+  --low: #3b7ea1;        --low-soft: #e3eff5;
+  --info: #5b6770;       --info-soft: #eceff0;
+  --success: #0c6b3d;    --success-soft: #e2f3e8;
+
+  /* Type */
+  --font-display: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-ui: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-xs: 0.75rem;  --fs-sm: 0.875rem; --fs-md: 1rem;
+  --fs-lg: 1.25rem;  --fs-xl: 1.75rem;  --fs-2xl: 2.5rem; --fs-3xl: 3.5rem;
+
+  /* Space (4px grid) */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+
+  /* Shape & depth (borders over shadows; shadow reserved for floating layers) */
+  --radius-sm: 10px; --radius-md: 16px; --radius-lg: 22px; --radius-full: 999px;
+  --shadow-float: 0 12px 32px rgba(28, 43, 36, 0.14);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 150ms; --dur: 200ms;
+
+  /* Brand surfaces */
+  --forest: #0b4a2c; --forest-2: #0d5a35; --forest-pill: #1d8a50; --mint: #e8f5ec; --shadow-card: 0 1px 2px rgba(11, 74, 44, 0.05), 0 6px 18px rgba(11, 74, 44, 0.05);
+
+  /* Layout */
+  --sidebar-w: 232px; --rail-w: 72px; --topbar-h: 64px; --tabbar-h: 64px;
+  --content-max: 1240px;
+}

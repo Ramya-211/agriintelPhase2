@@ -1,0 +1,191 @@
+{
+  "rows_after_dedup": 2097,
+  "n_classes": 21,
+  "cv": "5-fold stratified, RandomForest(300); permutation test uses RandomForest(100), 50 shuffles",
+  "experiments": {
+    "all_features": {
+      "accuracy_mean": 1.0,
+      "accuracy_std": 0.0
+    },
+    "npk_only": {
+      "accuracy_mean": 0.9871,
+      "accuracy_std": 0.0058
+    },
+    "soil_type_only": {
+      "accuracy_mean": 0.381,
+      "accuracy_std": 0.0009
+    },
+    "environment_only (temp, humidity, moisture)": {
+      "accuracy_mean": 0.1068,
+      "accuracy_std": 0.0145
+    },
+    "environment + soil_type (no NPK)": {
+      "accuracy_mean": 0.4917,
+      "accuracy_std": 0.0189
+    },
+    "npk + soil_type (no environment)": {
+      "accuracy_mean": 1.0,
+      "accuracy_std": 0.0
+    },
+    "npk + environment (no soil_type)": {
+      "accuracy_mean": 0.9881,
+      "accuracy_std": 0.0066
+    }
+  },
+  "chance_accuracy": 0.0476,
+  "majority_baseline": 0.0477,
+  "environment_only_permutation_test": {
+    "score": 0.1044,
+    "shuffled_label_mean": 0.0485,
+    "p_value": 0.0196
+  },
+  "per_product_profile": [
+    {
+      "Fertilizer": "10-10-10",
+      "Nitrogen": 100.0,
+      "Phosphorus": 100.0,
+      "Potassium": 100.0,
+      "soil_type_values": "All soil types"
+    },
+    {
+      "Fertilizer": "10-26-26",
+      "Nitrogen": 100.0,
+      "Phosphorus": 260.0,
+      "Potassium": 260.0,
+      "soil_type_values": "Loamy/Clayey"
+    },
+    {
+      "Fertilizer": "14-35-14",
+      "Nitrogen": 150.0,
+      "Phosphorus": 325.0,
+      "Potassium": 131.0,
+      "soil_type_values": "Loamy/Clayey"
+    },
+    {
+      "Fertilizer": "17-17-17",
+      "Nitrogen": 170.0,
+      "Phosphorus": 170.0,
+      "Potassium": 170.0,
+      "soil_type_values": "Loamy/Sandy"
+    },
+    {
+      "Fertilizer": "20-20",
+      "Nitrogen": 200.0,
+      "Phosphorus": 200.0,
+      "Potassium": 200.0,
+      "soil_type_values": "All soil types"
+    },
+    {
+      "Fertilizer": "28-28",
+      "Nitrogen": 290.0,
+      "Phosphorus": 11.0,
+      "Potassium": 290.0,
+      "soil_type_values": "Loamy/Clayey"
+    },
+    {
+      "Fertilizer": "Ammonium Nitrate",
+      "Nitrogen": 340.0,
+      "Phosphorus": 5.0,
+      "Potassium": 3.0,
+      "soil_type_values": "Avoid acidic soils"
+    },
+    {
+      "Fertilizer": "Ammonium Sulfate",
+      "Nitrogen": 205.0,
+      "Phosphorus": 5.0,
+      "Potassium": 11.0,
+      "soil_type_values": "Acidic/Neutral"
+    },
+    {
+      "Fertilizer": "Calcium-Ammonium Nitrate",
+      "Nitrogen": 259.0,
+      "Phosphorus": 5.0,
+      "Potassium": 2.0,
+      "soil_type_values": "All soil types"
+    },
+    {
+      "Fertilizer": "DAP",
+      "Nitrogen": 190.0,
+      "Phosphorus": 430.0,
+      "Potassium": 2.0,
+      "soil_type_values": "Neutral/Acidic"
+    },
+    {
+      "Fertilizer": "MAP",
+      "Nitrogen": 110.0,
+      "Phosphorus": 490.0,
+      "Potassium": 5.0,
+      "soil_type_values": "Acidic/Neutral"
+    },
+    {
+      "Fertilizer": "Muriate of Potash",
+      "Nitrogen": 5.0,
+      "Phosphorus": 5.0,
+      "Potassium": 610.0,
+      "soil_type_values": "Neutral/Alkaline"
+    },
+    {
+      "Fertilizer": "Nitrophosphate",
+      "Nitrogen": 129.0,
+      "Phosphorus": 189.0,
+      "Potassium": 11.0,
+      "soil_type_values": "Neutral/Slightly Acidic"
+    },
+    {
+      "Fertilizer": "Potassium Nitrate",
+      "Nitrogen": 141.0,
+      "Phosphorus": 5.0,
+      "Potassium": 390.0,
+      "soil_type_values": "All soil types"
+    },
+    {
+      "Fertilizer": "Rock Phosphate",
+      "Nitrogen": 5.0,
+      "Phosphorus": 290.0,
+      "Potassium": 5.0,
+      "soil_type_values": "Acidic/Neutral"
+    },
+    {
+      "Fertilizer": "Sampurna",
+      "Nitrogen": 165.0,
+      "Phosphorus": 164.0,
+      "Potassium": 166.0,
+      "soil_type_values": "Loamy/Clayey"
+    },
+    {
+      "Fertilizer": "Single Superphosphate",
+      "Nitrogen": 5.0,
+      "Phosphorus": 177.0,
+      "Potassium": 5.0,
+      "soil_type_values": "Neutral/Acidic"
+    },
+    {
+      "Fertilizer": "Sulphate of Potash",
+      "Nitrogen": 5.0,
+      "Phosphorus": 5.0,
+      "Potassium": 515.0,
+      "soil_type_values": "All soil types"
+    },
+    {
+      "Fertilizer": "Suphala",
+      "Nitrogen": 109.0,
+      "Phosphorus": 111.0,
+      "Potassium": 109.0,
+      "soil_type_values": "All soil types"
+    },
+    {
+      "Fertilizer": "Triple Superphosphate",
+      "Nitrogen": 5.0,
+      "Phosphorus": 450.0,
+      "Potassium": 4.0,
+      "soil_type_values": "Loamy/Clayey"
+    },
+    {
+      "Fertilizer": "Urea",
+      "Nitrogen": 344.0,
+      "Phosphorus": 5.0,
+      "Potassium": 9.0,
+      "soil_type_values": "Loamy/Sandy"
+    }
+  ]
+}

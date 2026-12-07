@@ -1,0 +1,354 @@
+{
+  "task": "yield_comparison",
+  "trained_at": "2026-11-02 06:03:00",
+  "dataset": "crop_yield_clean.csv",
+  "dataset_sha256": "124d208961343327915d1ce38d1603ca2520ef3fb37ce6e6c8af7f87173545e3",
+  "protocol": {
+    "fit": "<=2012",
+    "validation": "2013-2014 (all choices)",
+    "test": "2015-2019 (once; models refit on <=2014)",
+    "history_cutoff_for_test": 2014,
+    "target": "log(yield t/ha), metrics in t/ha and log space"
+  },
+  "rows": {
+    "fit": 11215,
+    "val": 1764,
+    "test": 4724
+  },
+  "hybrid_definition": "weighted average of the three models' log-yield predictions; weights fitted on validation years only (non-negative, sum to 1, each model at least 5%)",
+  "models": {
+    "RandomForest": {
+      "validation": {
+        "all_crops": {
+          "n": 1764,
+          "t_per_ha": {
+            "mae": 1.0629105025762935,
+            "mse": 15.650609690387348,
+            "rmse": 3.956085147009269,
+            "r2": 0.9035053235347745,
+            "median_ape_pct": 14.335078339424474
+          },
+          "log_rmse": 0.3647381229619073
+        }
+      },
+      "test": {
+        "all_crops": {
+          "n": 4724,
+          "t_per_ha": {
+            "mae": 1.0810755807091974,
+            "mse": 14.503476016477572,
+            "rmse": 3.808342948905412,
+            "r2": 0.9018859082932728,
+            "median_ape_pct": 16.025907075753963
+          },
+          "log_rmse": 0.4170518923678023
+        }
+      }
+    },
+    "XGBoost": {
+      "validation": {
+        "all_crops": {
+          "n": 1764,
+          "t_per_ha": {
+            "mae": 1.0494974827073982,
+            "mse": 15.193240761761142,
+            "rmse": 3.8978507875188275,
+            "r2": 0.9063252562828348,
+            "median_ape_pct": 14.681496522732344
+          },
+          "log_rmse": 0.35091947558729353
+        }
+      },
+      "test": {
+        "all_crops": {
+          "n": 4724,
+          "t_per_ha": {
+            "mae": 1.05207113638872,
+            "mse": 13.025590433036315,
+            "rmse": 3.6090982853112097,
+            "r2": 0.9118836082585133,
+            "median_ape_pct": 15.804461437576107
+          },
+          "log_rmse": 0.4113024303959059
+        }
+      }
+    },
+    "LSTM": {
+      "validation": {
+        "all_crops": {
+          "n": 1764,
+          "t_per_ha": {
+            "mae": 1.0610369211621216,
+            "mse": 15.5313728260403,
+            "rmse": 3.9409862757995366,
+            "r2": 0.9042404848400215,
+            "median_ape_pct": 14.38262851672158
+          },
+          "log_rmse": 0.34259082234140725
+        }
+      },
+      "test": {
+        "all_crops": {
+          "n": 4724,
+          "t_per_ha": {
+            "mae": 0.980269029551718,
+            "mse": 11.50288537301029,
+            "rmse": 3.3915903899218565,
+            "r2": 0.9221845060386011,
+            "median_ape_pct": 14.07932542679004
+          },
+          "log_rmse": 0.3871180393755571
+        }
+      }
+    },
+    "Hybrid (LSTM + Random Forest + XGBoost)": {
+      "validation": {
+        "all_crops": {
+          "n": 1764,
+          "t_per_ha": {
+            "mae": 0.9990940561709917,
+            "mse": 14.44330551520527,
+            "rmse": 3.8004349113233435,
+            "r2": 0.9109490224119412,
+            "median_ape_pct": 13.402239965069679
+          },
+          "log_rmse": 0.3332078954247498
+        }
+      },
+      "test": {
+        "all_crops": {
+          "n": 4724,
+          "t_per_ha": {
+            "mae": 0.9691913492014407,
+            "mse": 11.360169569689981,
+            "rmse": 3.3704850644514033,
+            "r2": 0.9231499595201706,
+            "median_ape_pct": 13.933659329290792
+          },
+          "log_rmse": 0.3850240767642268
+        }
+      }
+    }
+  },
+  "details": {
+    "xgboost_grid": [
+      {
+        "params": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 1
+        },
+        "val_log_rmse": 0.3743953515330506
+      },
+      {
+        "params": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5
+        },
+        "val_log_rmse": 0.37281160488807263
+      },
+      {
+        "params": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 1
+        },
+        "val_log_rmse": 0.363716206544367
+      },
+      {
+        "params": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5
+        },
+        "val_log_rmse": 0.35274937228777076
+      },
+      {
+        "params": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "max_depth": 8,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 1
+        },
+        "val_log_rmse": 0.36241854547156666
+      },
+      {
+        "params": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "max_depth": 8,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5
+        },
+        "val_log_rmse": 0.35091947558729353
+      },
+      {
+        "params": {
+          "n_estimators": 600,
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 1
+        },
+        "val_log_rmse": 0.37031108877601265
+      },
+      {
+        "params": {
+          "n_estimators": 600,
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5
+        },
+        "val_log_rmse": 0.3656830450701837
+      },
+      {
+        "params": {
+          "n_estimators": 600,
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 1
+        },
+        "val_log_rmse": 0.3649076742718712
+      },
+      {
+        "params": {
+          "n_estimators": 600,
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5
+        },
+        "val_log_rmse": 0.35279325407634976
+      },
+      {
+        "params": {
+          "n_estimators": 600,
+          "learning_rate": 0.05,
+          "max_depth": 8,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 1
+        },
+        "val_log_rmse": 0.3621357664609169
+      },
+      {
+        "params": {
+          "n_estimators": 600,
+          "learning_rate": 0.05,
+          "max_depth": 8,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5
+        },
+        "val_log_rmse": 0.35366331124521166
+      }
+    ],
+    "xgboost_chosen": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "max_depth": 8,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 5
+    },
+    "lstm": {
+      "seeds": 3,
+      "best_epochs": [
+        13,
+        14,
+        13
+      ],
+      "hidden": 48,
+      "seq_len": 6,
+      "train_gaps": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "inputs": [
+        "log_y",
+        "rainfall_mm",
+        "temp_avg",
+        "fert_kg_per_ha",
+        "pest_kg_per_ha",
+        "mask",
+        "gap",
+        "has_history",
+        "crop/state/season embeddings",
+        "current-year climate/fertilizer/pesticide"
+      ]
+    },
+    "hybrid_weights_from_validation": {
+      "RandomForest": 0.05,
+      "XGBoost": 0.3915,
+      "LSTM": 0.5585
+    }
+  },
+  "validation_log_rmse": {
+    "RandomForest": 0.3647,
+    "XGBoost": 0.3509,
+    "LSTM": 0.3426,
+    "Hybrid (LSTM + Random Forest + XGBoost)": 0.3332
+  },
+  "model_served_in_comparison": "Hybrid (LSTM + Random Forest + XGBoost)",
+  "paired_bootstrap_vs_RF_test": {
+    "RandomForest": {
+      "mean_sq_log_err_diff_vs_RF": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "XGBoost": {
+      "mean_sq_log_err_diff_vs_RF": -0.00476,
+      "ci95": [
+        -0.00756,
+        -0.00202
+      ]
+    },
+    "LSTM": {
+      "mean_sq_log_err_diff_vs_RF": -0.02407,
+      "ci95": [
+        -0.03133,
+        -0.01722
+      ]
+    },
+    "Hybrid (LSTM + Random Forest + XGBoost)": {
+      "mean_sq_log_err_diff_vs_RF": -0.02569,
+      "ci95": [
+        -0.0304,
+        -0.02089
+      ]
+    }
+  },
+  "notes": [
+    "Negative differences mean lower error than Random Forest. A CI containing 0 means no demonstrated difference.",
+    "The LSTM only sees per-(crop,state,season) yearly sequences (median ~12 observations) so it has little sequence data to learn from.",
+    "Test years use history up to 2014 for every model (frozen history), which is how a real forecast for 2015+ would look if models were not updated with new harvests.",
+    "This does not reproduce any published paper protocol; compare to a paper only if its split, target and scaling are the same."
+  ],
+  "runtime_seconds": 127
+}

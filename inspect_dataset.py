@@ -1,0 +1,22 @@
+﻿import pandas as pd
+p = r"data\raw\crop_yield_dataset.csv"
+df = pd.read_csv(p)
+df["District"] = df["Region"].str.rsplit(",", n=1).str[0].str.strip()
+df["State"] = df["Region"].str.rsplit(",", n=1).str[-1].str.strip()
+print("\n--- UNIQUE COUNTS ---")
+for col in ["Year", "Region", "District", "State", "Crop", "Season", "Soil Type"]:
+    print(f"{col}: {df[col].nunique()}")
+print("\n--- YEAR COVERAGE ---")
+print(df.groupby("Year").size().to_string())
+print("\n--- RECORDS PER CROP ---")
+print(df.groupby("Crop").size().sort_values(ascending=False).to_string())
+print("\n--- RECORDS PER SEASON ---")
+print(df.groupby("Season").size().to_string())
+print("\n--- DISTRICT-YEAR-CROP KEY CHECK ---")
+print("Duplicate keys:", df.duplicated(["Region", "Year", "Crop"]).sum())
+print("\n--- YIELD QUANTILES ---")
+print(df["Yield"].quantile([0, .01, .05, .25, .50, .75, .95, .99, 1]).to_string())
+print("\n--- TOP 15 HIGHEST YIELDS ---")
+print(df.nlargest(15, "Yield")[["Year", "Region", "Crop", "Season", "Yield"]].to_string(index=False))
+print("\n--- LOWEST 10 TEMPERATURE RECORDS ---")
+print(df.nsmallest(10, "Temperature")[["Year", "Region", "Temperature"]].to_string(index=False))

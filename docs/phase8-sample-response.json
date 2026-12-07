@@ -1,0 +1,87 @@
+{
+ "user_message": {
+  "id": 43,
+  "role": "user",
+  "content": "Explain crop rotation and its benefits",
+  "created_at": "2026-10-13T03:17:57Z"
+ },
+ "assistant_message": {
+  "id": 44,
+  "role": "assistant",
+  "content": "[stand-in LLM reply #2] You asked: Explain crop rotation and its benefits. The supplied evidence includes Crop rotation: what it is and why farmers use it, Crop rotation: what it is and why farmers use it [S1] [S2]. Also, a made-up citation should be stripped.",
+  "created_at": "2026-10-13T03:17:57Z",
+  "grounding": "evidence_backed",
+  "evidence_status": "none_needed",
+  "sources": [
+   {
+    "id": "S1",
+    "url": null,
+    "kind": "document",
+    "page": null,
+    "label": "Crop rotation: what it is and why farmers use it",
+    "title": "Crop rotation: what it is and why farmers use it",
+    "excerpt": "Rotation has to fit local climate, irrigation, markets and the time between harvest and so\u2026",
+    "section": "Practical considerations",
+    "chunk_id": 7,
+    "publisher": "AgriIntel project notes (authored, not peer-reviewed)",
+    "relevance": {
+     "bm25": 5.08,
+     "cosine": null,
+     "measure": "lexical_coverage_and_bm25",
+     "coverage": 0.46
+    },
+    "document_id": 2,
+    "source_kind": "authored",
+    "published_at": null
+   },
+   {
+    "id": "S2",
+    "url": null,
+    "kind": "document",
+    "page": null,
+    "label": "Crop rotation: what it is and why farmers use it",
+    "title": "Crop rotation: what it is and why farmers use it",
+    "excerpt": "Crop rotation means growing different crops in a planned sequence on the same field across\u2026",
+    "section": "What crop rotation is",
+    "chunk_id": 5,
+    "publisher": "AgriIntel project notes (authored, not peer-reviewed)",
+    "relevance": {
+     "bm25": 4.996,
+     "cosine": null,
+     "measure": "lexical_coverage_and_bm25",
+     "coverage": 0.46
+    },
+    "document_id": 2,
+    "source_kind": "authored",
+    "published_at": null
+   }
+  ],
+  "context": [
+   {
+    "id": "S1",
+    "kind": "document",
+    "cited": true,
+    "label": "Crop rotation: what it is and why farmers use it"
+   },
+   {
+    "id": "S2",
+    "kind": "document",
+    "cited": true,
+    "label": "Crop rotation: what it is and why farmers use it"
+   },
+   {
+    "id": "S3",
+    "kind": "document",
+    "cited": false,
+    "label": "Irrigation basics"
+   }
+  ],
+  "retrieval": {
+   "mode": "bm25",
+   "label": "keyword (BM25) retrieval",
+   "status": "retrieved",
+   "passages": 3,
+   "dense_error": null
+  },
+  "warnings": [
+   "Some source references in the model's answer did not match the supplied e

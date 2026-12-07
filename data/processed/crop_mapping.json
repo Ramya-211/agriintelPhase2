@@ -1,0 +1,42 @@
+{
+  "supported": {
+    "rice": "Rice",
+    "maize": "Maize",
+    "banana": "Banana",
+    "blackgram": "Urad",
+    "mungbean": "Moong(Green Gram)",
+    "mothbeans": "Moth",
+    "chickpea": "Gram",
+    "lentil": "Masoor",
+    "pigeonpeas": "Arhar/Tur",
+    "bajra": "Bajra",
+    "barley": "Barley",
+    "castor": "Castor seed",
+    "dry_chillies": "Dry chillies",
+    "groundnut": "Groundnut",
+    "horsegram": "Horse-gram",
+    "jowar": "Jowar",
+    "linseed": "Linseed",
+    "potato": "Potato",
+    "ragi": "Ragi",
+    "rapeseed_mustard": "Rapeseed &Mustard",
+    "sesamum": "Sesamum",
+    "small_millets": "Small millets",
+    "wheat": "Wheat"
+  },
+  "unsupported": {
+    "apple": "crop not present in the yield dataset",
+    "coconut": "dataset reports coconut in nuts, not tonnes",
+    "coffee": "crop not present in the yield dataset",
+    "cotton": "dataset reports cotton in bales, not tonnes",
+    "grapes": "crop not present in the yield dataset",
+    "jute": "dataset reports jute in bales, not tonnes",
+    "kidneybeans": "no matching crop (dataset has only generic 'Peas & beans')",
+    "mango": "crop not present in the yield dataset",
+    "muskmelon": "crop not present in the yield dataset",
+    "orange": "crop not present in the yield dataset",
+    "papaya": "crop not present in the yield dataset",
+    "pomegranate": "crop not present in the yield dataset",
+    "watermelon": "crop not present in the yield dataset"
+  }
+}

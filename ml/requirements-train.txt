@@ -1,0 +1,6 @@
+# Only needed to re-run model COMPARISON/TRAINING scripts in ml/ (the app itself does not import these).
+-r ../backend/requirements.txt
+xgboost>=3.0
+# LSTM comparison (ml/train_yield_compare.py). Use the CPU-only build to avoid multi-GB CUDA downloads:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2

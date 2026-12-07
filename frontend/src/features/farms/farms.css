@@ -1,0 +1,16 @@
+.farm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--sp-4); }
+.farm-card { overflow: hidden; } .farm-card--on { outline: 2px solid var(--forest-pill); }
+.farm-card__art { display: block; width: 100%; height: 96px; padding: 0; border: 0; background: none; cursor: pointer; } .farm-card__art svg { width: 100%; height: 100%; }
+.farm-card__body { padding: var(--sp-4); display: grid; gap: 6px; } .farm-card__name { font-size: 1.05rem; color: var(--forest); } .farm-card__crops { color: var(--forest-2); font-weight: 600; display: flex; gap: 6px; align-items: center; }
+.farm-crops__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-5) var(--sp-5) var(--sp-3); flex-wrap: wrap; }
+.farm-tabs { display: flex; gap: var(--sp-2); padding: 0 var(--sp-5); border-bottom: 1px solid var(--border); overflow-x: auto; }
+.farm-tab { background: none; border: 0; padding: 10px 12px; font-weight: 600; font-size: var(--fs-sm); color: var(--ink-2); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; } .farm-tab--on { color: var(--forest-2); border-bottom-color: var(--forest-pill); }
+.farm-table td, .farm-table th { padding-left: var(--sp-5); } .farm-table td:last-child, .farm-table th:last-child { padding-right: var(--sp-4); }
+.farm-crop { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); } .farm-crop:hover { text-decoration: none; color: var(--forest-2); }
+.farm-crop__icon { width: 32px; height: 32px; border-radius: 50%; background: var(--mint); color: var(--forest-2); display: grid; place-items: center; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--sp-4); align-items: start; } @media (max-width: 899px) { .detail-grid { grid-template-columns: minmax(0, 1fr); } }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; } .timeline li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--border); align-items: start; }
+.timeline__dot { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--forest-pill); margin-top: 4px; background: #fff; } .timeline__dot--done { background: var(--forest-pill); } .timeline__dot--late { border-color: var(--critical); } .timeline__dot--skipped { border-color: var(--border-strong); }
+.stack > * { min-width: 0; }
+.farm-card__body .xs { display: flex; align-items: center; gap: 4px; }
+.farm-card__body .xs svg { flex: none; }

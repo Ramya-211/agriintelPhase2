@@ -1,0 +1,260 @@
+{
+  "generated_at": "2026-10-10 07:44:56",
+  "source": "fertilizers.csv",
+  "source_sha256": "f32f2569935545e3be98f1dce1a4a238ce424cfabae49df17287762dd0474bd4",
+  "meaning": "Relative N/P/K make-up of each product as recorded in the dataset. This describes the PRODUCT, not any farm; share = nutrient / (N+P+K).",
+  "products": {
+    "10-10-10": {
+      "N": 100.0,
+      "P": 100.0,
+      "K": 100.0,
+      "share": {
+        "N": 0.333,
+        "P": 0.333,
+        "K": 0.333
+      },
+      "dataset_soil_note": "All soil types",
+      "rows": 98
+    },
+    "10-26-26": {
+      "N": 100.0,
+      "P": 260.0,
+      "K": 260.0,
+      "share": {
+        "N": 0.161,
+        "P": 0.419,
+        "K": 0.419
+      },
+      "dataset_soil_note": "Loamy/Clayey",
+      "rows": 100
+    },
+    "14-35-14": {
+      "N": 150.3,
+      "P": 324.7,
+      "K": 131.0,
+      "share": {
+        "N": 0.248,
+        "P": 0.536,
+        "K": 0.216
+      },
+      "dataset_soil_note": "Loamy/Clayey",
+      "rows": 100
+    },
+    "17-17-17": {
+      "N": 170.0,
+      "P": 170.0,
+      "K": 170.0,
+      "share": {
+        "N": 0.333,
+        "P": 0.333,
+        "K": 0.333
+      },
+      "dataset_soil_note": "Loamy/Sandy",
+      "rows": 99
+    },
+    "20-20": {
+      "N": 200.0,
+      "P": 200.0,
+      "K": 200.0,
+      "share": {
+        "N": 0.333,
+        "P": 0.333,
+        "K": 0.333
+      },
+      "dataset_soil_note": "All soil types",
+      "rows": 100
+    },
+    "28-28": {
+      "N": 289.8,
+      "P": 10.6,
+      "K": 290.3,
+      "share": {
+        "N": 0.491,
+        "P": 0.018,
+        "K": 0.492
+      },
+      "dataset_soil_note": "Loamy/Clayey",
+      "rows": 100
+    },
+    "Ammonium Nitrate": {
+      "N": 340.3,
+      "P": 5.3,
+      "K": 2.7,
+      "share": {
+        "N": 0.977,
+        "P": 0.015,
+        "K": 0.008
+      },
+      "dataset_soil_note": "Avoid acidic soils",
+      "rows": 100
+    },
+    "Ammonium Sulfate": {
+      "N": 205.0,
+      "P": 5.2,
+      "K": 11.1,
+      "share": {
+        "N": 0.926,
+        "P": 0.023,
+        "K": 0.05
+      },
+      "dataset_soil_note": "Acidic/Neutral",
+      "rows": 100
+    },
+    "Calcium-Ammonium Nitrate": {
+      "N": 259.3,
+      "P": 4.9,
+      "K": 2.2,
+      "share": {
+        "N": 0.973,
+        "P": 0.018,
+        "K": 0.008
+      },
+      "dataset_soil_note": "All soil types",
+      "rows": 100
+    },
+    "DAP": {
+      "N": 189.8,
+      "P": 430.1,
+      "K": 2.4,
+      "share": {
+        "N": 0.305,
+        "P": 0.691,
+        "K": 0.004
+      },
+      "dataset_soil_note": "Neutral/Acidic",
+      "rows": 100
+    },
+    "MAP": {
+      "N": 109.5,
+      "P": 490.3,
+      "K": 4.7,
+      "share": {
+        "N": 0.181,
+        "P": 0.811,
+        "K": 0.008
+      },
+      "dataset_soil_note": "Acidic/Neutral",
+      "rows": 100
+    },
+    "Muriate of Potash": {
+      "N": 5.0,
+      "P": 4.8,
+      "K": 610.2,
+      "share": {
+        "N": 0.008,
+        "P": 0.008,
+        "K": 0.984
+      },
+      "dataset_soil_note": "Neutral/Alkaline",
+      "rows": 100
+    },
+    "Nitrophosphate": {
+      "N": 129.4,
+      "P": 188.9,
+      "K": 10.9,
+      "share": {
+        "N": 0.393,
+        "P": 0.574,
+        "K": 0.033
+      },
+      "dataset_soil_note": "Neutral/Slightly Acidic",
+      "rows": 100
+    },
+    "Potassium Nitrate": {
+      "N": 140.6,
+      "P": 5.0,
+      "K": 390.3,
+      "share": {
+        "N": 0.262,
+        "P": 0.009,
+        "K": 0.728
+      },
+      "dataset_soil_note": "All soil types",
+      "rows": 100
+    },
+    "Rock Phosphate": {
+      "N": 4.9,
+      "P": 290.3,
+      "K": 4.7,
+      "share": {
+        "N": 0.016,
+        "P": 0.968,
+        "K": 0.016
+      },
+      "dataset_soil_note": "Acidic/Neutral",
+      "rows": 100
+    },
+    "Sampurna": {
+      "N": 165.2,
+      "P": 164.3,
+      "K": 166.1,
+      "share": {
+        "N": 0.333,
+        "P": 0.331,
+        "K": 0.335
+      },
+      "dataset_soil_note": "Loamy/Clayey",
+      "rows": 100
+    },
+    "Single Superphosphate": {
+      "N": 5.2,
+      "P": 177.3,
+      "K": 5.4,
+      "share": {
+        "N": 0.027,
+        "P": 0.944,
+        "K": 0.029
+      },
+      "dataset_soil_note": "Neutral/Acidic",
+      "rows": 100
+    },
+    "Sulphate of Potash": {
+      "N": 5.0,
+      "P": 4.7,
+      "K": 514.8,
+      "share": {
+        "N": 0.009,
+        "P": 0.009,
+        "K": 0.982
+      },
+      "dataset_soil_note": "All soil types",
+      "rows": 100
+    },
+    "Suphala": {
+      "N": 109.2,
+      "P": 110.6,
+      "K": 109.4,
+      "share": {
+        "N": 0.332,
+        "P": 0.336,
+        "K": 0.332
+      },
+      "dataset_soil_note": "All soil types",
+      "rows": 100
+    },
+    "Triple Superphosphate": {
+      "N": 4.8,
+      "P": 450.3,
+      "K": 4.5,
+      "share": {
+        "N": 0.011,
+        "P": 0.98,
+        "K": 0.01
+      },
+      "dataset_soil_note": "Loamy/Clayey",
+      "rows": 100
+    },
+    "Urea": {
+      "N": 344.2,
+      "P": 5.4,
+      "K": 8.9,
+      "share": {
+        "N": 0.96,
+        "P": 0.015,
+        "K": 0.025
+      },
+      "dataset_soil_note": "Loamy/Sandy",
+      "rows": 100
+    }
+  }
+}

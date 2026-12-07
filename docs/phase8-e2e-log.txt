@@ -1,0 +1,23 @@
+
+===== E2E RESULTS =====
+PASS    0.6s  unauthenticated /app redirects to login
+PASS    0.7s  register with API validation error then success
+PASS    0.5s  farm profile create (validation + save + completeness)
+PASS    1.4s  crop advisor: validation, prefill, uncalibrated label, SHAP, saved
+PASS    1.1s  yield forecast: options, prefill, scope warning, interval, metrics
+PASS    0.5s  fertilizer: rule-based label, no dosage, saved
+PASS    0.7s  weather: live (stand-in provider) with labels, risks, thresholds
+PASS    1.1s  alerts: list, detail, evidence, read, resolve, resolved filter, evaluate
+PASS    0.6s  history: list, filter, detail
+PASS    0.5s  farm health: breakdown, unavailable yield component, snapshot
+PASS    0.4s  overview dashboard
+PASS    0.2s  settings models card
+PASS    2.0s  copilot: real backend->LLM(stand-in) round trip, sources panel, persistence
+PASS    3.8s  copilot: provider outage shows error, retry succeeds without duplicate
+PASS    1.2s  weather: provider down -> cached snapshot with age, never as live
+PASS    6.7s  mobile 390px: tab bar, drawer, no horizontal overflow on key pages
+PASS    2.4s  logout, expired access, wrong password, cross-user alert/history access
+
+browser console/page errors: 0
+
+17/17 steps passed; screenshots in /tmp/e2e_shots

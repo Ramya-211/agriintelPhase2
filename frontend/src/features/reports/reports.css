@@ -1,0 +1,8 @@
+.report-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.report-row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--color-border,#e3ebe5);flex-wrap:wrap}
+.report-row:first-child{border-top:0}
+.report-row__icon{width:40px;height:40px;border-radius:10px;background:var(--color-brand-soft,#e6f3ea);color:var(--color-brand,#1f6b3a);display:flex;align-items:center;justify-content:center;flex:none}
+.report-row__body{flex:1;min-width:220px}
+.report-row__title{font-weight:600}
+.report-row__actions{display:flex;gap:8px;flex-wrap:wrap}
+.report-preview{margin-top:10px}

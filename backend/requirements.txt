@@ -1,0 +1,23 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic[email]>=2.7
+email-validator>=2.1
+pydantic-settings>=2.3
+mysql-connector-python>=9.0
+argon2-cffi>=23.1
+PyJWT>=2.7
+python-dotenv>=1.0
+httpx>=0.27
+pytest>=8.0
+# ML / RAG (added in later phases)
+pandas
+scikit-learn
+shap
+joblib
+rank-bm25
+
+# Soil report upload; OCR also needs the system Tesseract executable
+python-multipart>=0.0.9
+pypdf>=5.0
+Pillow>=10.0
+pytesseract>=0.3.10

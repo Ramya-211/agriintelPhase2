@@ -1,0 +1,284 @@
+{
+  "source": "crop_yield.csv",
+  "source_sha256": "686c775a9b15c5751ab5a46bd36a0005d7c87bb28afa4d834ae5ec655b25ae29",
+  "rows_in": 19689,
+  "steps": [
+    {
+      "reason": "missing_identifiers",
+      "rows_removed": 0,
+      "justification": "Remove rows missing crop, season, state or crop year."
+    },
+    {
+      "reason": "missing_numeric_values",
+      "rows_removed": 0,
+      "justification": "Remove rows with missing or non-numeric required measurements. Missing target values are not imputed."
+    },
+    {
+      "reason": "non_finite_values",
+      "rows_removed": 0,
+      "justification": "Remove rows containing positive or negative infinity."
+    },
+    {
+      "reason": "exact_duplicate_rows",
+      "rows_removed": 0,
+      "justification": "Remove records that are identical across all columns, retaining the first occurrence."
+    },
+    {
+      "reason": "non_tonne_crops",
+      "rows_removed": 1199,
+      "justification": "Yield is not consistently tonnes per hectare for these crops: {'Coconut': 'nuts', 'Cotton(lint)': 'bales (170 kg)', 'Jute': 'bales (180 kg)', 'Mesta': 'bales (180 kg)', 'Sannhamp': 'unit unverified (likely bales)'}"
+    },
+    {
+      "reason": "zero_production",
+      "rows_removed": 79,
+      "justification": "Production must be positive; zero or negative production is invalid."
+    },
+    {
+      "reason": "zero_yield",
+      "rows_removed": 2,
+      "justification": "Yield must be positive because the training scripts use the logarithm of yield."
+    },
+    {
+      "reason": "non_positive_area",
+      "rows_removed": 0,
+      "justification": "Area must be positive for per-hectare calculations."
+    },
+    {
+      "reason": "jk_implausible_climate",
+      "rows_removed": 602,
+      "justification": "Preserves the original project exclusion: the identified negative-temperature records were concentrated in J&K and were considered unsuitable for this analysis."
+    },
+    {
+      "reason": "partial_year_2020",
+      "rows_removed": 37,
+      "justification": "Preserves the original project exclusion of 2020, which contains substantially fewer records than other years."
+    },
+    {
+      "reason": "invalid_derived_features",
+      "rows_removed": 0,
+      "justification": "Remove rows where fertilizer or pesticide per-hectare calculations produce non-finite values."
+    },
+    {
+      "reason": "extreme_yield_outliers",
+      "rows_removed": 67,
+      "justification": "Remove yield values exceeding 10 times the corresponding crop's median yield. This preserves the original project outlier rule."
+    }
+  ],
+  "generated_at": "2026-12-05 11:12:48",
+  "initial_inspection": {
+    "shape": [
+      19689,
+      13
+    ],
+    "columns": [
+      "Crop",
+      "Crop_Year",
+      "Season",
+      "State",
+      "Area",
+      "Production",
+      "Annual_Rainfall",
+      "Fertilizer",
+      "Pesticide",
+      "Yield",
+      "Avg_Temperature",
+      "Max_Temperature",
+      "Min_Temperature"
+    ],
+    "data_types": {
+      "Crop": "str",
+      "Crop_Year": "int64",
+      "Season": "str",
+      "State": "str",
+      "Area": "float64",
+      "Production": "int64",
+      "Annual_Rainfall": "float64",
+      "Fertilizer": "float64",
+      "Pesticide": "float64",
+      "Yield": "float64",
+      "Avg_Temperature": "float64",
+      "Max_Temperature": "float64",
+      "Min_Temperature": "float64"
+    },
+    "missing_values": {
+      "Crop": 0,
+      "Crop_Year": 0,
+      "Season": 0,
+      "State": 0,
+      "Area": 0,
+      "Production": 0,
+      "Annual_Rainfall": 0,
+      "Fertilizer": 0,
+      "Pesticide": 0,
+      "Yield": 0,
+      "Avg_Temperature": 0,
+      "Max_Temperature": 0,
+      "Min_Temperature": 0
+    },
+    "exact_duplicate_rows": 0,
+    "unique_crops": 55,
+    "unique_states": 30
+  },
+  "repeated_natural_keys": {
+    "rows_involved": 0,
+    "unique_combinations": 0,
+    "note": "Repeated crop-year-season-state combinations are reported but retained because their measurements may differ. They require domain-level verification."
+  },
+  "notes": [
+    "Yield differs from Production/Area by more than 10% in 31.6% of retained rows. The dataset's original Yield column remains the target.",
+    "Fertilizer/Pesticide per hectare are derived from state-year measurements. Rainfall and temperature are also state-year-level averages, not farm-specific inputs.",
+    "Missing required values are handled using complete-case row removal. No target or predictor imputation is performed.",
+    "Exact duplicates are removed. Repeated natural-key combinations are reported but retained for verification.",
+    "Extreme yields are filtered using the original 10-times-crop-median threshold."
+  ],
+  "rows_out": 17703,
+  "crops_kept": 50,
+  "states_kept": 29,
+  "years": [
+    1997,
+    2019
+  ],
+  "final_inspection": {
+    "shape": [
+      17703,
+      15
+    ],
+    "missing_values": {
+      "Crop": 0,
+      "Crop_Year": 0,
+      "Season": 0,
+      "State": 0,
+      "Area": 0,
+      "Production": 0,
+      "Annual_Rainfall": 0,
+      "Fertilizer": 0,
+      "Pesticide": 0,
+      "Yield": 0,
+      "Avg_Temperature": 0,
+      "Max_Temperature": 0,
+      "Min_Temperature": 0,
+      "fert_kg_per_ha": 0,
+      "pest_kg_per_ha": 0
+    },
+    "exact_duplicate_rows": 0,
+    "crop_counts": {
+      "Rice": 1175,
+      "Maize": 945,
+      "Groundnut": 713,
+      "Moong(Green Gram)": 711,
+      "Urad": 707,
+      "Sesamum": 663,
+      "Potato": 593,
+      "Sugarcane": 588,
+      "Wheat": 520,
+      "Rapeseed &Mustard": 506,
+      "Jowar": 506,
+      "Arhar/Tur": 504,
+      "Ragi": 492,
+      "Bajra": 480,
+      "Gram": 473,
+      "Small millets": 468,
+      "Sunflower": 438,
+      "Onion": 414,
+      "Dry chillies": 393,
+      "Other Kharif pulses": 362,
+      "Horse-gram": 348,
+      "Tobacco": 346,
+      "Soyabean": 344,
+      "Other  Rabi pulses": 337,
+      "Peas & beans (Pulses)": 334,
+      "Turmeric": 314,
+      "Ginger": 303,
+      "Castor seed": 300,
+      "Masoor": 299,
+      "Linseed": 287,
+      "Sweet potato": 268,
+      "Barley": 261,
+      "Banana": 243,
+      "Garlic": 227,
+      "Tapioca": 200,
+      "Coriander": 196,
+      "Niger seed": 189,
+      "Safflower": 168,
+      "Arecanut": 160,
+      "Cashewnut": 131,
+      "Black pepper": 126,
+      "Cowpea(Lobia)": 122,
+      "Other Cereals": 120,
+      "Moth": 95,
+      "other oilseeds": 89,
+      "Khesari": 75,
+      "Cardamom": 71,
+      "Guar seed": 60,
+      "Oilseeds total": 29,
+      "Other Summer Pulses": 10
+    },
+    "year_counts": {
+      "1997": 377,
+      "1998": 596,
+      "1999": 588,
+      "2000": 696,
+      "2001": 676,
+      "2002": 735,
+      "2003": 725,
+      "2004": 724,
+      "2005": 729,
+      "2006": 730,
+      "2007": 741,
+      "2008": 779,
+      "2009": 773,
+      "2010": 755,
+      "2011": 802,
+      "2012": 789,
+      "2013": 889,
+      "2014": 875,
+      "2015": 898,
+      "2016": 939,
+      "2017": 963,
+      "2018": 960,
+      "2019": 964
+    }
+  },
+  "crop_mapping": {
+    "supported": {
+      "rice": "Rice",
+      "maize": "Maize",
+      "banana": "Banana",
+      "blackgram": "Urad",
+      "mungbean": "Moong(Green Gram)",
+      "mothbeans": "Moth",
+      "chickpea": "Gram",
+      "lentil": "Masoor",
+      "pigeonpeas": "Arhar/Tur",
+      "bajra": "Bajra",
+      "barley": "Barley",
+      "castor": "Castor seed",
+      "dry_chillies": "Dry chillies",
+      "groundnut": "Groundnut",
+      "horsegram": "Horse-gram",
+      "jowar": "Jowar",
+      "linseed": "Linseed",
+      "potato": "Potato",
+      "ragi": "Ragi",
+      "rapeseed_mustard": "Rapeseed &Mustard",
+      "sesamum": "Sesamum",
+      "small_millets": "Small millets",
+      "wheat": "Wheat"
+    },
+    "unsupported": {
+      "apple": "crop not present in the yield dataset",
+      "coconut": "dataset reports coconut in nuts, not tonnes",
+      "coffee": "crop not present in the yield dataset",
+      "cotton": "dataset reports cotton in bales, not tonnes",
+      "grapes": "crop not present in the yield dataset",
+      "jute": "dataset reports jute in bales, not tonnes",
+      "kidneybeans": "no matching crop (dataset has only generic 'Peas & beans')",
+      "mango": "crop not present in the yield dataset",
+      "muskmelon": "crop not present in the yield dataset",
+      "orange": "crop not present in the yield dataset",
+      "papaya": "crop not present in the yield dataset",
+      "pomegranate": "crop not present in the yield dataset",
+      "watermelon": "crop not present in the yield dataset"
+    }
+  }
+}
